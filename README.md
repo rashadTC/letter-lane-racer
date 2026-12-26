@@ -1,25 +1,17 @@
-# Letter Lane Racer
+# Turbo Town
 
-A traffic racing game for young children that teaches English letter sounds, words and sight words, plus Arabic letters and words. 50 levels, works on phones, tablets, laptops and TV browsers, and plays offline after the first visit.
+A 3D game world for children aged 4 to 8: 32 games with 30 levels each, a garage of cars, original heroes and a story. Letters, sounds, words and numbers (English and Arabic) are part of the play. Works on phones, tablets, laptops and TV browsers, and plays offline after the first full load.
 
-## Put it on GitHub Pages
+Play: https://rashadtc.github.io/letter-lane-racer/
 
-1. On GitHub, create a new **public** repository, for example `letter-lane-racer`.
-2. Click **Add file > Upload files** and drag in everything from this zip (index.html, sw.js, manifest.webmanifest, the two icons, README.md and .nojekyll). Click **Commit changes**.
-3. Open **Settings > Pages**. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main** and folder to **/ (root)**, then click **Save**.
-4. Wait a minute or two. The game will be at `https://YOUR-USERNAME.github.io/letter-lane-racer/`.
+- Grown-ups menu: the gear on the home screen (age, languages, sound, unlock levels).
+- Add to the home screen: iPhone Safari, Share > Add to Home Screen. Android Chrome, menu > Install app.
+- The earlier game, Letter Lane Racer, is kept at `classic/`.
+- Progress is saved in the browser on that device.
 
-## Play offline and add to the home screen
+## Credits
 
-- Open the link once while online, and let it load fully. After that it works without internet.
-- iPhone (Safari): Share > **Add to Home Screen**.
-- Android (Chrome): menu > **Add to Home screen** or **Install app**.
-
-## Updating later
-
-Upload the new files over the old ones. Players get the new version the next time they open it while online (sometimes it takes a second visit).
-
-## Notes
-
-- Your progress, coins and any voices you record are saved in the browser on that device.
-- The voices are built in: English uses the open-source Kokoro voice, Arabic uses the open-source Piper voice.
+- Sports car based on "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, recoloured, logos removed.
+- Some sound effects by Kenney (CC0). Lighting photos by Poly Haven (CC0).
+- Voices made with Kokoro (English) and Piper (Arabic). Music composed for this game and rendered with GeneralUser GS.
+- Built with three.js and cannon-es (MIT).

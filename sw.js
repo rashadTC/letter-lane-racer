@@ -1,18 +1,9 @@
-// Newest version when online, saved copy when offline.
-const CACHE = 'letter-lane-racer-14336674';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('letter-lane-racer-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || !e.request.url.startsWith('http')) return;
-  const saved = () => caches.match(e.request, { ignoreSearch: true });
-  const net = () => fetch(e.request.mode === 'navigate' ? new Request(e.request.url, { cache: 'no-cache' }) : e.request).then(res => {
-    if (res && (res.ok || res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
-    return res;
-  });
-  if (e.request.mode === 'navigate') {
-    const n = net();
-    e.respondWith(Promise.race([n, new Promise((_, no) => setTimeout(no, 4000))]).catch(() => saved().then(h => h || caches.match('./index.html')).then(h => h || n)));
-    e.waitUntil(n.catch(() => {}));
-  } else e.respondWith(saved().then(h => h || net()));
-});
+// Turbo Town: everything is saved on the device, so it plays offline after the first full load.
+const V='turbo-town-db609051',CORE=["a/baloo.woff2", "a/bhai.woff2", "a/car_hi.glb", "a/car_lo.glb", "a/city.exr", "a/dawn.exr", "a/night.exr", "a/pack.bin", "a/pack.json", "a/park.exr", "a/sky.exr", "a/studio.exr", "a/sunset.exr", "a/t_archery.jpg", "a/t_balloon.jpg", "a/t_blocks.jpg", "a/t_bowl.jpg", "a/t_breeze.jpg", "a/t_cargo.jpg", "a/t_chase.jpg", "a/t_drag.jpg", "a/t_drop.jpg", "a/t_escape.jpg", "a/t_fruit.jpg", "a/t_fuel.jpg", "a/t_guard.jpg", "a/t_helix.jpg", "a/t_hoops.jpg", "a/t_hop.jpg", "a/t_jam.jpg", "a/t_kick.jpg", "a/t_link.jpg", "a/t_memory.jpg", "a/t_order.jpg", "a/t_paint.jpg", "a/t_pop.jpg", "a/t_prix.jpg", "a/t_rush.jpg", "a/t_snake.jpg", "a/t_sort.jpg", "a/t_stunt.jpg", "a/t_titan.jpg", "a/t_tower.jpg", "a/t_trace.jpg", "a/t_tyres.jpg", "a/venice.exr", "a/warehouse.exr", "a/workshop.exr", "app.css", "app.js", "cover.jpg", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"],LATE=["a/m_arcade.mp3", "a/m_boss.mp3", "a/m_desert.mp3", "a/m_hero.mp3", "a/m_hub.mp3", "a/m_night.mp3", "a/m_puzzle.mp3", "a/m_race.mp3", "a/m_story.mp3"];
+const put=async(c,f)=>{const r=await fetch(new Request(f,{cache:'no-cache'}));if(r.ok)await c.put(f,r)};
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(['./',...CORE].map(f=>put(c,f)))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>(n.startsWith('turbo-town-')&&n!==V)||n.startsWith('letter-lane-racer-')).map(n=>caches.delete(n)))).then(()=>self.clients.claim()).then(()=>{caches.open(V).then(async c=>{for(const f of LATE)try{await put(c,f)}catch(x){}})}))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('/classic/'))return;
+  const hit=()=>caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true}));
+  if(e.request.mode==='navigate'){const n=fetch(new Request(e.request.url,{cache:'no-cache'}));e.respondWith(Promise.race([n,new Promise((_,x)=>setTimeout(x,3500))]).then(r=>r.ok?r:Promise.reject()).catch(()=>caches.open(V).then(c=>c.match('./')).then(r=>r||n)));return}
+  e.respondWith(hit().then(r=>r||fetch(e.request).then(q=>{if(q.ok){const k=q.clone();caches.open(V).then(c=>c.put(e.request,k))}return q})))});
