@@ -12,6 +12,7 @@ Play: https://rashadtc.github.io/letter-lane-racer/
 ## Credits
 
 - Sports car based on "Car Concept" by Eric Chadwick, Darmstadt Graphics Group, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, recoloured, logos removed.
-- Some sound effects by Kenney (CC0). Lighting photos by Poly Haven (CC0).
-- Voices made with Kokoro (English) and Piper (Arabic). Music composed for this game and rendered with GeneralUser GS.
+- Sound effects made from the FilmCow royalty free sound library (recordings by FilmCow) and Kenney (CC0). Lighting photos by Poly Haven (CC0).
+- Music composed for this game and played on recorded instruments: Tonejs-Instruments samples by Nicholaus P. Brosowsky and contributors (CC BY 3.0, adapted) and Virtuosity Drums (CC0).
+- Voices made with Kokoro (Apache 2.0), Supertonic (OpenRAIL-M) and Piper.
 - Built with three.js and cannon-es (MIT).
